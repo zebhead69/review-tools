@@ -1,0 +1,130 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "49b12a2b-908b-4983-8a14-0f8977bf9bd5",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "85\n",
+      "110\n",
+      "49\n"
+     ]
+    }
+   ],
+   "source": [
+    "from datetime import date\n",
+    "\n",
+    "def calculate_price(\n",
+    "    checkin_date,\n",
+    "    today,\n",
+    "    football=False,\n",
+    "    big_match=False,\n",
+    "    gig=False\n",
+    "):\n",
+    "    \"\"\"\n",
+    "    Returns the recommended nightly price (£)\n",
+    "    \"\"\"\n",
+    "\n",
+    "    # Days until check-in\n",
+    "    days_out = (checkin_date - today).days\n",
+    "\n",
+    "    # Day of week (0=Mon, 4=Fri, 5=Sat)\n",
+    "    weekday = checkin_date.weekday()\n",
+    "\n",
+    "    # 1️⃣ Base prices\n",
+    "    if weekday <= 3:  # Mon–Thu\n",
+    "        price = 69\n",
+    "    elif weekday == 4:  # Friday\n",
+    "        price = 79\n",
+    "    elif weekday == 5:  # Saturday\n",
+    "        price = 85\n",
+    "    else:  # Sunday\n",
+    "        price = 65\n",
+    "\n",
+    "    # 2️⃣ Event uplifts\n",
+    "    if football:\n",
+    "        price += 25\n",
+    "    if big_match:  # derby / Europe\n",
+    "        price += 35\n",
+    "    if gig:\n",
+    "        price += 20\n",
+    "\n",
+    "    # 3️⃣ Step-down rules\n",
+    "    if days_out <= 6 and days_out >= 4:\n",
+    "        price -= 10\n",
+    "    elif days_out <= 3 and days_out >= 2:\n",
+    "        price -= 20\n",
+    "    elif days_out == 1:\n",
+    "        price = max(price - 30, 55)\n",
+    "    elif days_out == 0:\n",
+    "        price = max(49, price - 40)\n",
+    "\n",
+    "    # 4️⃣ Hard floor\n",
+    "    if price < 49:\n",
+    "        price = 49\n",
+    "\n",
+    "    return price\n",
+    "\n",
+    "\n",
+    "# -----------------------\n",
+    "# EXAMPLES\n",
+    "# -----------------------\n",
+    "\n",
+    "today = date(2026, 2, 6)\n",
+    "\n",
+    "# Example 1: Normal Saturday, booked a week ahead\n",
+    "print(calculate_price(\n",
+    "    checkin_date=date(2026, 2, 14),\n",
+    "    today=today\n",
+    "))\n",
+    "\n",
+    "# Example 2: Saturday, Man City home game\n",
+    "print(calculate_price(\n",
+    "    checkin_date=date(2026, 2, 14),\n",
+    "    today=today,\n",
+    "    football=True\n",
+    "))\n",
+    "\n",
+    "# Example 3: Same-day Friday booking, no events\n",
+    "print(calculate_price(\n",
+    "    checkin_date=date(2026, 2, 6),\n",
+    "    today=today\n",
+    "))\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "368321d2-3400-49cc-a350-fcc330695b2d",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.13.9"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
